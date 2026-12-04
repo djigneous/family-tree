@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d1120">
+<title>The Grim Family Tree</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="gradient-themes.css">
+<link rel="stylesheet" href="views.css">
+<script src="theme.js"></script>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("grim-family-unlocked") === "c6b438b0c071b0875f3579207f8391b6a60e1319b25832a0ad3fe4bc0a5ae7ea")
+      document.documentElement.classList.add("unlocked");
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div id="gate" class="gate" role="dialog" aria-labelledby="gate-q" aria-modal="true">
+  <div class="gate-card">
+    <span class="crest crest-gate" aria-hidden="true"></span>
+    <h1>The Grim Family</h1>
+    <p id="gate-q">What is a nickname for both Mable and Corrine?</p>
+    <input id="gate-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="gate-q">
+    <button id="gate-go" type="button">Enter</button>
+    <p id="gate-err" class="gate-err" hidden>That's not it</p>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="topbar">
+  <div class="brand">
+    <span class="crest crest-brand" aria-hidden="true"></span>
+    <div>
+      <h1>The Grim Family</h1>
+      <p class="sub">Grim · Kline · Bendas · Weaver · Blocker <span class="cnt">&nbsp;<span class="dot">•</span>&nbsp; <span id="count"></span></span></p>
+    </div>
+  </div>
+  <nav id="viewsw" aria-label="Choose a view"></nav>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search people, places…" autocomplete="off" aria-label="Search the family tree">
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+</header>
+
+<nav class="filters" id="filters" aria-label="Branches"></nav>
+
+<main id="stage" aria-label="Family tree. Drag to pan, scroll or pinch to zoom.">
+  <svg id="tree" xmlns="http://www.w3.org/2000/svg"><g id="viewport"><g id="bands"></g><g id="edges"></g><g id="nodes"></g></g></svg>
+  <div class="controls">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+    <button id="fit" aria-label="Fit whole tree" title="Fit whole tree">⤢</button>
+    <button id="me" aria-label="Pick who you are" title="Pick who you are">◎</button>
+  </div>
+  <div class="legend">
+    <span><i class="ln solid"></i>Confirmed / likely link</span>
+    <span><i class="ln dash"></i>Possible or disputed link</span>
+    <span><i class="ln dot"></i>Step-relationship</span>
+    <span><i class="chip live">Living</i>names only</span>
+  </div>
+  <div class="hint" id="hint">Drag to explore · tap anyone for details</div>
+</main>
+
+<section id="mapcard" class="mapcard" aria-label="Family heat map">
+  <header class="mhead">
+    <button id="maptoggle" class="mtitle" aria-controls="mapbody"><span>Where they lived</span><small>heat map</small><i aria-hidden="true">▾</i></button>
+    <button id="mapclose" class="mclose" aria-label="Close map">×</button>
+  </header>
+  <div id="mapbody" class="mapbody">
+    <div id="mapchips" class="mapchips" role="group" aria-label="Map branch filter"></div>
+    <svg id="mainmap" role="img" aria-label="Counties of Pennsylvania, New Jersey and New York shaded by number of ancestors"></svg>
+    <div class="maprow">
+      <div class="insetwrap"><svg id="insetmap" role="img" aria-label="United States, by state"></svg><span>By state · living relatives by state only</span></div>
+      <div class="mscale"><span>Fewer</span><i></i><span>More · max <b id="scalemax">1</b></span></div>
+    </div>
+    <div id="mapinfo" class="mapinfo" aria-live="polite"></div>
+    <details class="origins"><summary>Origins outside North America</summary><ul id="origins"></ul></details>
+    <p id="mapcredit" class="mcredit"></p>
+  </div>
+</section>
+<button id="mapbtn" class="mapbtn" aria-label="Open family map">Map</button>
+<a id="contactm" class="contact-m" href="mailto:tom@thomasgrim.com">Corrections, photos or names? <b>Email Tom</b></a>
+
+<div id="who" class="who" role="dialog" aria-label="Choose who you are" hidden>
+  <div class="who-h"><strong>Who are you?</strong><button id="whoclose" class="who-x" aria-label="Close">×</button></div>
+  <p class="who-p">Pick yourself to see how everyone is related to you. Your choice is saved on this device only.</p>
+  <input id="whoq" type="search" placeholder="Type your name…" autocomplete="off" aria-label="Find your name">
+  <ul id="wholist" role="listbox" aria-label="People in the tree"></ul>
+</div>
+
+<aside id="panel" aria-live="polite" hidden>
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div id="pbody"></div>
+</aside>
+
+</div>
+<script src="views.js"></script>
+<script src="treelayout.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>

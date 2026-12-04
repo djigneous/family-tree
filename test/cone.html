@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-no-photos>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f5f2">
+<title>The Grim Family: Cone preview</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="gradient-themes.css">
+<link rel="stylesheet" href="views.css">
+<link rel="stylesheet" href="cone.css">
+<script src="theme.js"></script>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("grim-family-unlocked") === "c6b438b0c071b0875f3579207f8391b6a60e1319b25832a0ad3fe4bc0a5ae7ea")
+      document.documentElement.classList.add("unlocked");
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="conepage">
+<div id="gate" class="gate" role="dialog" aria-labelledby="gate-q" aria-modal="true">
+  <div class="gate-card">
+    <span class="crest crest-gate" aria-hidden="true"></span>
+    <h1>The Grim Family</h1>
+    <p id="gate-q">What is a nickname for both Mable and Corrine?</p>
+    <input id="gate-answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="gate-q">
+    <button id="gate-go" type="button">Enter</button>
+    <p id="gate-err" class="gate-err" hidden>That's not it</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <main id="cone-stage" aria-label="Family cone">
+    <canvas id="cone" tabindex="0" role="application" aria-roledescription="3D family cone"
+      aria-label="The Grim family as a cone, one ring per generation, oldest at the top" aria-describedby="cone-help"></canvas>
+  </main>
+  <p id="cone-help" class="sr">Drag or swipe to spin the cone. Left and right arrow keys move between people in a generation. Up and down arrow keys change generation. Enter opens the person in front. Plus and minus zoom. Slash searches.</p>
+  <div id="cone-live" class="sr" aria-live="polite"></div>
+
+  <header class="chud" id="chud">
+    <nav id="viewsw" aria-label="Choose a view"></nav>
+    <div class="glass pill brand" aria-hidden="true"><span class="crest" ></span><b>The Grim Family</b><em>Cone preview</em></div>
+    <div class="csearch glass" id="csearch">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="cq" type="search" placeholder="Search people, places…" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="cresults" aria-autocomplete="list" aria-label="Search the family cone">
+      <ul id="cresults" role="listbox" aria-label="Search results" hidden></ul>
+    </div>
+    <button type="button" class="glass pill spin" id="cspin" role="switch" aria-checked="false" aria-label="Auto-spin">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 4v4.8h-4.8"/></svg>
+      <span>Auto-spin</span><i class="mini" aria-hidden="true"><b></b></i>
+    </button>
+    <button type="button" class="glass pill icon" id="ctheme" aria-label="Colour theme" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </header>
+
+  <div class="crail" id="crail" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Generation"
+    aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-valuetext="">
+    <div class="track" aria-hidden="true"><div class="fill" id="crfill"></div></div>
+    <div class="ticks" id="crticks" aria-hidden="true"></div>
+    <div class="thumb glass" id="crthumb" aria-hidden="true"><span id="crnum">1</span><em id="crtip"></em></div>
+  </div>
+
+  <div class="ccap glass" id="ccap" hidden aria-hidden="true">
+    <span class="dot" id="ccdot"></span><div><b id="ccname"></b><small id="cclabel"></small></div>
+  </div>
+
+  <nav class="dock glass" id="cdock" aria-label="Cone controls">
+    <button type="button" id="cprev" aria-label="Previous person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <button type="button" id="cnext" aria-label="Next person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="czout" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    <button type="button" id="czin" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" id="chome" aria-label="Back to the start" title="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg></button>
+  </nav>
+
+  <aside id="cpanel" class="cpanel glass" hidden role="dialog" aria-modal="false" aria-labelledby="cp-name" tabindex="-1">
+    <div class="grab" id="cgrab" aria-hidden="true"></div>
+    <button type="button" class="cclose" id="cclose" aria-label="Close details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <div id="cpbody"></div>
+  </aside>
+
+  <div id="ctmenu" class="tmenu" hidden role="dialog" aria-label="Colour theme">
+    <h4>Theme <button type="button" data-x aria-label="Close">×</button></h4><div id="ct-host"></div>
+  </div>
+
+  <div class="intro" id="cintro" aria-hidden="true">
+    <span class="crest"></span><h2>The Grim Family</h2><p id="cintro-sub"></p>
+  </div>
+</div>
+<script src="views.js"></script>
+<script src="cone.js" defer></script>
+</body>
+</html>

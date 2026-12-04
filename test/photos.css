@@ -1,0 +1,7 @@
+/* Portrait safety net: show photos in grayscale if a color file is ever served.
+   Vignette is baked only into the large panel JPEGs. Circular card thumbs have
+   none, so this file must not add a CSS vignette. */
+.pphoto img,
+.pava image {
+  filter: grayscale(1);
+}
