@@ -7892,9 +7892,7 @@
    "died": null,
    "place": null,
    "parents": [],
-   "spouses": [
-    "jared_pilarski"
-   ],
+   "spouses": [],
    "living": true,
    "notes": null,
    "dashedParent": false,
@@ -7902,39 +7900,6 @@
    "partners": [
     "tom"
    ],
-   "stepParents": [],
-   "placeholder": false,
-   "state": null,
-   "stateR": null,
-   "geo": [],
-   "photo": null,
-   "achievements": []
-  },
-  {
-   "id": "jared_pilarski",
-   "name": "Jared Pilarski",
-   "gen": 0,
-   "o": 9.7,
-   "branch": "grim",
-   "confidence": "CONFIRMED",
-   "sources": [
-    {
-     "label": "Information from Tom Grim",
-     "url": null
-    }
-   ],
-   "born": null,
-   "died": null,
-   "place": null,
-   "parents": [],
-   "spouses": [
-    "angie"
-   ],
-   "living": true,
-   "notes": null,
-   "dashedParent": false,
-   "role": "Angie's husband",
-   "partners": [],
    "stepParents": [],
    "placeholder": false,
    "state": null,
