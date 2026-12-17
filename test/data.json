@@ -7730,8 +7730,8 @@
    "partners": [],
    "stepParents": [],
    "placeholder": false,
-   "state": "Arizona",
-   "stateR": "ST04",
+   "state": "Texas",
+   "stateR": "ST48",
    "geo": [],
    "photo": null,
    "achievements": []
@@ -8258,7 +8258,7 @@
   },
   {
    "id": "ellie",
-   "name": "Ellie",
+   "name": "Emmy",
    "gen": 1,
    "o": 4.95,
    "branch": "grim",
@@ -8455,6 +8455,40 @@
    "placeholder": false,
    "state": "Massachusetts",
    "stateR": "ST25",
+   "geo": [],
+   "photo": null,
+   "achievements": []
+  },
+  {
+   "id": "levi",
+   "name": "Levi",
+   "gen": 1,
+   "o": 6.6,
+   "branch": "grim",
+   "confidence": "CONFIRMED",
+   "sources": [
+    {
+     "label": "Tom Grim, family knowledge (Nov 2026)",
+     "url": null
+    }
+   ],
+   "born": null,
+   "died": null,
+   "place": null,
+   "parents": [
+    "kaitlyn",
+    "brian"
+   ],
+   "spouses": [],
+   "living": true,
+   "notes": null,
+   "dashedParent": false,
+   "role": "Katelynn and Brian's son",
+   "partners": [],
+   "stepParents": [],
+   "placeholder": false,
+   "state": null,
+   "stateR": null,
    "geo": [],
    "photo": null,
    "achievements": []
